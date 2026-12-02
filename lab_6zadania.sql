@@ -121,3 +121,37 @@
 
 
 -- Zad 5
+
+-- 5.1
+
+-- SELECT JOB_POSITION_ID, AVG(pensja) AS srednie_wynagrodzenie
+-- FROM EMPLOYEE
+-- WHERE department NOT IN ('IT', 'HR')
+-- GROUP BY JOB_POSITION_ID
+-- HAVING COUNT(*) > 3
+
+-- 5.2
+
+-- SELECT
+--     jp.POSITION_NAME,
+--     d.DEPARTMENT_NAME,
+--     MIN(e.BIRTH_DATE) AS data_najstarszej_osoby,
+--     MAX(e.BIRTH_DATE) AS data_najmlodszej_osoby
+-- FROM EMPLOYEE e
+-- JOIN JOB_POSITION jp
+--     ON e.JOB_POSITION_ID = jp.JOB_POSITION_ID
+-- JOIN DEPARTMENT d
+--     ON e.DEPARTMENT_ID = d.DEPARTMENT_ID
+-- GROUP BY
+--     jp.JOB_POSITION_ID,
+--     jp.POSITION_NAME,
+--     d.DEPARTMENT_ID,
+--     d.DEPARTMENT_NAME;
+    
+    
+    
+    
+    
+    
+    
+    
