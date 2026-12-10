@@ -1,0 +1,176 @@
+-- Zadanie 1
+
+-- 1.1
+
+-- SELECT
+--     CLIENT.FULL_NAME AS pelna_nazwa_klienta,
+--     CLIENT_ADDRESS.STREET AS nazwa_ulicy,
+--     LENGTH(CLIENT_ADDRESS.STREET) AS dlugosc_ulicy,
+--     SUBSTRING(CLIENT_ADDRESS.STREET, 1, 5) AS pierwsze_5_liter_ulicy
+-- FROM CLIENT
+-- JOIN CLIENT_ADDRESS
+--     ON CLIENT.CLIENT_ID = CLIENT_ADDRESS.CLIENT_ID;
+
+
+-- 1.2
+
+-- SELECT
+--     CLIENT.SHORT_NAME AS skrocona_nazwa_klienta,
+--     ADDRESS_TYPE.ADDRESS_TYPE_NAME AS nazwa_typu_adresu
+-- FROM CLIENT
+-- LEFT JOIN CLIENT_ADDRESS
+--     ON CLIENT.CLIENT_ID = CLIENT_ADDRESS.CLIENT_ID
+-- LEFT JOIN ADDRESS_TYPE
+--     ON CLIENT_ADDRESS.ADDRESS_TYPE = ADDRESS_TYPE.ADDRESS_TYPE_ID;
+    
+    
+-- 1.3
+
+-- SELECT
+--     PRODUCT.PRODUCT_NAME AS nazwa_produktu,
+--     CATEGORY.CATEGORY_NAME AS nazwa_kategorii,
+--     SUBSTRING(PRODUCT.PRODUCT_NAME, 1, 3) AS pierwsze_trzy_znaki
+-- FROM PRODUCT
+-- JOIN CATEGORY
+--     ON PRODUCT.CATEGORY_ID = CATEGORY.CATEGORY_ID;
+
+
+-- 1.4
+
+-- SELECT DISTINCT
+--     PRODUCT.PRODUCT_NAME AS nazwa_produktu,
+--     PRODUCT.DESCRIPTION AS opis
+-- FROM PRODUCT
+-- JOIN ORDER_POSITION
+--     ON PRODUCT.PRODUCT_ID = ORDER_POSITION.PRODUCT_ID;
+
+
+-- Zadanie 2
+
+-- 2.1
+
+-- SELECT
+--     CLIENT.FULL_NAME AS nazwa_klienta,
+--     `ORDER`.ORDER_ID AS numer_zamowienia,
+--     `ORDER`.ORDER_DATE AS data_zamowienia,
+--     DATEDIFF(CURDATE(), `ORDER`.ORDER_DATE) AS dni_od_zamowienia
+-- FROM CLIENT
+-- JOIN `ORDER`
+--     ON CLIENT.CLIENT_ID = `ORDER`.CLIENT_ID;
+
+
+-- 2.2
+
+-- SELECT
+--     `ORDER`.ORDER_ID AS numer_zamowienia,
+--     `ORDER`.ORDER_DATE AS data_zamowienia,
+--     DATE_ADD(`ORDER`.ORDER_DATE, INTERVAL 14 DAY) AS termin_platnosci,
+--     ORDER_STATUS.STATUS_NAME AS status_zamowienia
+-- FROM `ORDER`
+-- JOIN ORDER_STATUS
+--     ON `ORDER`.ORDER_STATUS = ORDER_STATUS.STATUS_ID
+-- WHERE ORDER_STATUS.STATUS_NAME NOT IN ('Zwrócone', 'Zamknięte');
+
+
+-- 2.3
+
+-- SELECT
+--     EMPLOYEE.FIRST_NAME AS imie,
+--     EMPLOYEE.LAST_NAME AS nazwisko,
+--     EMPLOYEE.DATE_OF_EMPLOYMENT AS data_zatrudnienia,
+--     DAYNAME(EMPLOYEE.DATE_OF_EMPLOYMENT) AS dzien_tygodnia,
+--     DEPARTMENT.DEPARTMENT_NAME AS nazwa_dzialu
+-- FROM EMPLOYEE
+-- LEFT JOIN DEPARTMENT
+--     ON EMPLOYEE.DEPARTMENT_ID = DEPARTMENT.DEPARTMENT_ID;
+
+
+-- 2.4
+
+-- SELECT
+--     CLIENT.FULL_NAME AS nazwa_klienta,
+--     DATEDIFF(
+--         MAX(`ORDER`.ORDER_DATE),
+--         MIN(`ORDER`.ORDER_DATE)
+--     ) AS roznica_dni
+-- FROM CLIENT
+-- LEFT JOIN `ORDER`
+--     ON CLIENT.CLIENT_ID = `ORDER`.CLIENT_ID
+-- GROUP BY
+--     CLIENT.CLIENT_ID,
+--     CLIENT.FULL_NAME;
+
+
+-- Zadanie 3
+
+-- 3.1
+
+-- SELECT
+--     CLIENT.SHORT_NAME AS skrocona_nazwa_klienta,
+--     GROUP_CONCAT(
+--         CLIENT_ADDRESS.STREET
+--         SEPARATOR ', '
+--     ) AS lista_adresow
+-- FROM CLIENT
+-- LEFT JOIN CLIENT_ADDRESS
+--     ON CLIENT.CLIENT_ID = CLIENT_ADDRESS.CLIENT_ID
+-- GROUP BY
+--     CLIENT.CLIENT_ID,
+--     CLIENT.SHORT_NAME;
+
+
+-- 3.2
+
+-- SELECT
+--     CITY AS miasto,
+--     GROUP_CONCAT(
+--         DISTINCT SUBSTRING(POSTAL_CODE, 1, 2)
+--         SEPARATOR ', '
+--     ) AS prefixy_kodow_pocztowych
+-- FROM CLIENT_ADDRESS
+-- GROUP BY CITY;
+
+
+-- 3.3
+
+-- SELECT
+--     CONCAT(EMPLOYEE.LAST_NAME, ' ', EMPLOYEE.FIRST_NAME) AS nazwisko_i_imie,
+--     DEPARTMENT.DEPARTMENT_NAME AS dzial,
+--     DATEDIFF(CURDATE(), EMPLOYEE.DATE_OF_EMPLOYMENT) AS dni_od_zatrudnienia
+-- FROM EMPLOYEE
+-- LEFT JOIN DEPARTMENT
+--     ON EMPLOYEE.DEPARTMENT_ID = DEPARTMENT.DEPARTMENT_ID;
+
+
+-- 3.4
+
+-- SELECT
+--     CONCAT(CLIENT.FULL_NAME, ' - ', CLIENT.SHORT_NAME) AS nazwa_klienta,
+--     GROUP_CONCAT(
+--         RIGHT(`ORDER`.ORDER_NUMBER, 3)
+--         ORDER BY `ORDER`.ORDER_DATE DESC
+--         SEPARATOR ', '
+--     ) AS ostatnie_trzy_cyfry_zamowien
+-- FROM CLIENT
+-- LEFT JOIN `ORDER`
+--     ON CLIENT.CLIENT_ID = `ORDER`.CLIENT_ID
+-- GROUP BY
+--     CLIENT.CLIENT_ID,
+--     CLIENT.FULL_NAME,
+--     CLIENT.SHORT_NAME;
+
+
+-- 3.5
+
+-- SELECT
+--     EMPLOYEE.FIRST_NAME AS imie,
+--     EMPLOYEE.LAST_NAME AS nazwisko,
+--     CONCAT(
+--         LOWER(LEFT(EMPLOYEE.FIRST_NAME, 3)),
+--         UPPER(RIGHT(EMPLOYEE.LAST_NAME, 4)),
+--         LENGTH(EMPLOYEE.FIRST_NAME) + LENGTH(EMPLOYEE.LAST_NAME)
+--     ) AS haslo
+-- FROM EMPLOYEE;
+
+
+
